@@ -1114,3 +1114,13 @@ h2 em, .story-words h3 em { font-weight: 500; }
   .directions-label svg { width: 14px; height: 14px; margin: 0; stroke: #b9935a; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .directions-label .directions-arrow { width: 10px; height: 10px; stroke-width: 2.4; }
 }
+
+/* Countdown: one slim row with thin champagne-gold separators and the date underneath */
+.arrival-countdown { gap: 0; padding: clamp(7px, .9vw, 12px) 14px clamp(7px, .8vw, 10px); }
+.countdown-intro .eyebrow { font-size: clamp(1.25rem, 2vw, 1.625rem); line-height: 1.1; }
+.arrival-countdown .countdown { gap: 0; width: min(100%, 400px); max-width: none; margin-top: clamp(6px, .7vw, 9px); }
+.arrival-countdown .countdown > div { position: relative; padding: 0; border: 0; border-radius: 0; background: none; }
+.arrival-countdown .countdown > div + div::before { content: ''; position: absolute; top: 3px; bottom: 2px; left: 0; width: 1px; background: #d9bd8480; }
+.arrival-countdown .countdown > div > span { font-size: clamp(1.625rem, 2.7vw, 2.25rem); line-height: .95; letter-spacing: 0; }
+.arrival-countdown .countdown small { margin-top: 2px; font-size: .625rem; line-height: 1.3; letter-spacing: .12em; text-indent: .12em; }
+.countdown-date { margin-top: clamp(5px, .6vw, 8px); color: #ead5ad; font: 500 clamp(.9375rem, 1.2vw, 1.0625rem)/1.15 var(--serif); font-variant-numeric: lining-nums; letter-spacing: .05em; }
