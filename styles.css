@@ -1115,8 +1115,8 @@ h2 em, .story-words h3 em { font-weight: 500; }
   .directions-label .directions-arrow { width: 10px; height: 10px; stroke-width: 2.4; }
 }
 
-/* Countdown: ivory like the introduction below it, so the two read as one */
-.arrival-countdown { gap: 0; padding: 20px 14px 16px; border: 0; background: var(--paper); }
+/* Countdown: champagne beige melting into the ivory introduction below it */
+.arrival-countdown { gap: 0; padding: 20px 14px 14px; border: 0; background: linear-gradient(#eee5d7 25%, var(--paper)); }
 .countdown-intro .eyebrow { color: var(--wine); font-size: clamp(1.5rem, 2.2vw, 1.875rem); line-height: 1.15; }
 .arrival-countdown .countdown { gap: 0; width: min(100%, 400px); max-width: none; margin-top: 12px; }
 .arrival-countdown .countdown > div { padding: 0; border: 0; border-radius: 0; background: none; }
@@ -1126,14 +1126,12 @@ h2 em, .story-words h3 em { font-weight: 500; }
 .arrival-countdown .ornament { margin-top: 14px; }
 
 /* Blessing above the families, fading in once the doors have opened */
-.sunset-hero .family-welcome { padding-top: clamp(10px, 1.6vw, 24px); }
-.blessing { display: flex; flex-direction: column; align-items: center; margin-bottom: clamp(20px, 2.2vw, 30px); color: #8a6732; animation: blessing-arrival 1.8s .2s ease-out both; }
+.sunset-hero .family-welcome { padding-top: clamp(6px, 1.6vw, 24px); }
+.blessing { display: flex; flex-direction: column; align-items: center; margin-bottom: clamp(14px, 1.8vw, 24px); color: #8a6732; animation: blessing-arrival 1.8s .2s ease-out both; }
 .entrance-pending .blessing { opacity: 0; animation: none; }
 @keyframes blessing-arrival { from { opacity: 0; } }
-.blessing-ganesha { width: 74px; height: auto; }
-.blessing-mantra { margin-top: 8px; font-size: 1.1875rem; line-height: 1.5; }
-.blessing-welcome { margin-top: 2px; font-size: .9375rem; line-height: 1.6; text-wrap: balance; }
-.blessing .ornament { width: 150px; margin-top: 10px; }
+.blessing-mantra { font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.5; }
+.blessing .ornament { width: 124px; margin-top: 5px; }
 
 /* Keep content clear of the notch when a phone is held sideways */
 body, .lightbox { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
