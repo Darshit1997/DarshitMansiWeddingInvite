@@ -44,8 +44,8 @@
   </script>
   <link rel="preload" as="image" href="assets/brand/dm-logo-floral-gate.png">
   <link rel="preload" as="image" href="assets/photos/traditional-main.webp">
-  <link rel="stylesheet" href="styles.css?v=17">
-  <script src="app.js?v=2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=18">
+  <script src="app.js?v=3" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to the invitation</a>
@@ -111,6 +111,10 @@
     </div>
   </dialog>
   <section class="arrival-countdown" id="ceremony-countdown" aria-labelledby="countdown-heading">
+    <div class="countdown-card">
+    <img class="countdown-flowers flowers-top" src="assets/countdown/flowers-top.webp" alt="" width="480" height="420">
+    <img class="countdown-flowers flowers-bottom" src="assets/countdown/flowers-bottom.webp" alt="" width="480" height="420">
+    <img class="countdown-lotus" src="assets/countdown/lotus.svg" alt="" width="34" height="15">
     <div class="countdown-intro">
       <p class="eyebrow" id="countdown-heading">Until our forever begins</p>
     </div>
@@ -120,16 +124,13 @@
       <div><span id="count-minutes">—</span><small>Minutes</small></div>
       <div><span id="count-seconds">—</span><small>Seconds</small></div>
     </div>
-    <img class="ornament" src="assets/brand/ornament.svg" alt="" width="200" height="18">
+    <p class="countdown-blessing" lang="gu">॥ શ્રી ગણેશાય નમઃ ॥</p>
+    </div>
   </section>
   <main id="main" tabindex="-1">
     <div class="opening">
       <section class="hero sunset-hero" aria-labelledby="hero-title">
         <div class="hero-copy family-welcome hero-enter">
-          <div class="blessing">
-            <p class="blessing-mantra" lang="gu">॥ શ્રી ગણેશાય નમઃ ॥</p>
-            <img class="ornament" src="assets/brand/ornament.svg" alt="" width="200" height="18">
-          </div>
           <h1 id="hero-title">Rupapara &amp; Jesani families</h1>
           <p class="family-intro">invite you to celebrate the wedding of</p>
           <div class="family-names">
@@ -311,7 +312,7 @@
     <section class="closing section-pad" aria-labelledby="closing-title"><img class="closing-monogram reveal" src="assets/brand/dm-logo-floral.png" alt="D and M wedding monogram" width="1200" height="1200" loading="lazy"><p class="eyebrow reveal">Your presence will make it beautiful</p><h2 id="closing-title" class="reveal">See you at<br><em>the beginning of forever.</em></h2><p class="closing-signature reveal">With love, Darshit &amp; Mansi</p><p class="closing-gujarati reveal" lang="gu">સ્નેહભર્યું આમંત્રણ</p><button class="text-link reveal" type="button" id="share-invitation">Share our invitation</button><p class="share-status" id="share-status" role="status"></p></section>
   </main>
   <nav class="quick-nav" id="quick-nav" aria-label="Invitation sections" hidden>
-    <a href="#our-story"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20S3.5 15 3.5 8.9A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.5 2.5C20.5 15 12 20 12 20Z"/></svg><span>Our Story</span></a>
+    <a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20S3.5 15 3.5 8.9A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.5 2.5C20.5 15 12 20 12 20Z"/></svg><span>Our Story</span></a>
     <a href="#celebrations"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><span>Events</span></a>
     <a href="#venue"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Venue</span></a>
     <button type="button" id="quick-share"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="m8.7 10.7 6.6-3.9M8.7 13.3l6.6 3.9"/></svg><span>Share</span></button>

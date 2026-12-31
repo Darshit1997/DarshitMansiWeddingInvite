@@ -169,6 +169,12 @@
   quickLinks.forEach(link => link.addEventListener('click', event => {
     // The address stays clean, so a refresh still begins at the doors.
     event.preventDefault();
+    // Our Story begins at the very top of the invitation.
+    if (link.getAttribute('href') === '#top') {
+      $('#main').focus({preventScroll: true});
+      window.scrollTo({top: 0});
+      return;
+    }
     const section = $(link.getAttribute('href'));
     section.tabIndex = -1;
     section.focus({preventScroll: true});
@@ -183,12 +189,17 @@
   });
   if ('IntersectionObserver' in window) {
     // The section crossing the middle of the screen is the active one.
-    const activeSection = new IntersectionObserver(entries => entries.forEach(entry => {
-      const link = quickLinks.find(item => item.getAttribute('href') === '#' + entry.target.id);
-      if (entry.isIntersecting) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    }), {rootMargin: '-45% 0px -55% 0px'});
-    quickLinks.forEach(link => activeSection.observe($(link.getAttribute('href'))));
+    const sectionsFor = link => link.getAttribute('href') === '#top'
+      ? document.querySelectorAll('#ceremony-countdown, .opening, #our-date, #our-story')
+      : [$(link.getAttribute('href'))];
+    const linkFor = new Map(quickLinks.flatMap(link => Array.from(sectionsFor(link), section => [section, link])));
+    const visibleSections = new Set();
+    const activeSection = new IntersectionObserver(entries => {
+      entries.forEach(entry => visibleSections[entry.isIntersecting ? 'add' : 'delete'](entry.target));
+      const active = linkFor.get(Array.from(visibleSections).pop());
+      quickLinks.forEach(link => link === active ? link.setAttribute('aria-current', 'location') : link.removeAttribute('aria-current'));
+    }, {rootMargin: '-45% 0px -55% 0px'});
+    linkFor.forEach((link, section) => activeSection.observe(section));
   }
   quickNav.hidden = false;
 })();
