@@ -1079,9 +1079,9 @@ h2 em, .story-words h3 em { font-weight: 500; }
   .venue-list li { grid-row: auto; grid-template-rows: none; }
 }
 
-/* Gate: the same floral D & M logo as the closing section */
-.pink-haveli .door-monogram { --logo-width: 16cqw; top: 43%; border-color: #b98d4e; background: #fdf8ee; box-shadow: 0 3px 9px #68433166, inset 0 0 0 2px #fdf8ee; }
-.stationery-cover .cover-monogram { width: calc(var(--logo-width) * 1.03); filter: none; }
+/* Gate: the same floral D & M logo as the closing section, in cream on the wine seal */
+.pink-haveli .door-monogram { --logo-width: 16cqw; top: 43%; }
+.stationery-cover .cover-monogram { width: calc(var(--logo-width) * 1.03); }
 
 /* Phones only: shorter venue text and a small directions link in the event cards */
 .directions-label { display: none !important; }
