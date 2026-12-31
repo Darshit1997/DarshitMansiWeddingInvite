@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#513744">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Darshit &amp; Mansi invite you to celebrate their wedding on 27–28 January 2027 in Junagadh and Gondal, Gujarat.">
@@ -44,8 +44,8 @@
   </script>
   <link rel="preload" as="image" href="assets/brand/dm-logo-floral-gate.png">
   <link rel="preload" as="image" href="assets/photos/traditional-main.webp">
-  <link rel="stylesheet" href="styles.css?v=15">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=16">
+  <script src="app.js?v=2" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to the invitation</a>
@@ -120,12 +120,19 @@
       <div><span id="count-minutes">—</span><small>Minutes</small></div>
       <div><span id="count-seconds">—</span><small>Seconds</small></div>
     </div>
-    <p class="countdown-date"><time datetime="2027-01-28">Thursday, 28 January 2027</time></p>
+    <img class="ornament" src="assets/brand/ornament.svg" alt="" width="200" height="18">
   </section>
   <main id="main" tabindex="-1">
     <div class="opening">
       <section class="hero sunset-hero" aria-labelledby="hero-title">
         <div class="hero-copy family-welcome hero-enter">
+          <!-- Placeholder artwork: replace assets/brand/ganesha.svg with the final illustration -->
+          <div class="blessing">
+            <img class="blessing-ganesha" src="assets/brand/ganesha.svg" alt="Lord Ganesha" width="120" height="130">
+            <p class="blessing-mantra" lang="gu">॥ શ્રી ગણેશાય નમઃ ॥</p>
+            <p class="blessing-welcome" lang="gu">શુભ મંગલ પ્રસંગે આપ સૌને સ્નેહભર્યું આમંત્રણ</p>
+            <img class="ornament" src="assets/brand/ornament.svg" alt="" width="200" height="18">
+          </div>
           <h1 id="hero-title">Rupapara &amp; Jesani families</h1>
           <p class="family-intro">invite you to celebrate the wedding of</p>
           <div class="family-names">
@@ -306,6 +313,13 @@
 
     <section class="closing section-pad" aria-labelledby="closing-title"><img class="closing-monogram reveal" src="assets/brand/dm-logo-floral.png" alt="D and M wedding monogram" width="1200" height="1200" loading="lazy"><p class="eyebrow reveal">Your presence will make it beautiful</p><h2 id="closing-title" class="reveal">See you at<br><em>the beginning of forever.</em></h2><p class="closing-signature reveal">With love, Darshit &amp; Mansi</p><p class="closing-gujarati reveal" lang="gu">સ્નેહભર્યું આમંત્રણ</p><button class="text-link reveal" type="button" id="share-invitation">Share our invitation</button><p class="share-status" id="share-status" role="status"></p></section>
   </main>
+  <nav class="quick-nav" id="quick-nav" aria-label="Invitation sections" hidden>
+    <a href="#our-story"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20S3.5 15 3.5 8.9A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.5 2.5C20.5 15 12 20 12 20Z"/></svg><span>Our Story</span></a>
+    <a href="#celebrations"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><span>Events</span></a>
+    <a href="#venue"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Venue</span></a>
+    <button type="button" id="quick-share"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="m8.7 10.7 6.6-3.9M8.7 13.3l6.6 3.9"/></svg><span>Share</span></button>
+    <p class="quick-status" id="quick-status" role="status"></p>
+  </nav>
   <dialog class="lightbox" id="lightbox" aria-label="Wedding photographs"><div class="lightbox-toolbar"><p id="photo-position"></p><button type="button" id="close-lightbox">Close <span aria-hidden="true">×</span></button></div><div class="lightbox-image-wrap"><img id="lightbox-image" alt=""></div><div class="lightbox-bottom"><button type="button" id="previous-photo">Previous</button><p id="photo-caption"></p><button type="button" id="next-photo">Next</button></div></dialog>
 </body>
 </html>

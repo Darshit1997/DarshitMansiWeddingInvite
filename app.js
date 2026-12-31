@@ -152,12 +152,43 @@
       statusElement.textContent = text;
     }
   }
-  $('#share-invitation').addEventListener('click', async () => {
+  async function shareInvitation(statusElement) {
     const details = {title: 'Darshit & Mansi · Our wedding', text: 'Join us on 27–28 January 2027 for our wedding celebrations.', url: location.origin + location.pathname};
     if (navigator.share) {
       try {await navigator.share(details);} catch (error) {
-        if (error.name !== 'AbortError') await copyText(details.url, $('#share-status'), 'Invitation link copied.');
+        if (error.name !== 'AbortError') await copyText(details.url, statusElement, 'Invitation link copied.');
       }
-    } else await copyText(details.url, $('#share-status'), 'Invitation link copied.');
+    } else await copyText(details.url, statusElement, 'Invitation link copied.');
+  }
+  $('#share-invitation').addEventListener('click', () => shareInvitation($('#share-status')));
+
+  // Phone navigation. CSS keeps it off larger screens and hides it behind the doors and the gallery.
+  const quickNav = $('#quick-nav');
+  const quickStatus = $('#quick-status');
+  const quickLinks = Array.from(quickNav.querySelectorAll('a'));
+  quickLinks.forEach(link => link.addEventListener('click', event => {
+    // The address stays clean, so a refresh still begins at the doors.
+    event.preventDefault();
+    const section = $(link.getAttribute('href'));
+    section.tabIndex = -1;
+    section.focus({preventScroll: true});
+    section.scrollIntoView();
+  }));
+  let quickStatusTimeout;
+  $('#quick-share').addEventListener('click', async () => {
+    window.clearTimeout(quickStatusTimeout);
+    quickStatus.textContent = '';
+    await shareInvitation(quickStatus);
+    quickStatusTimeout = window.setTimeout(() => {quickStatus.textContent = '';}, quickStatus.textContent.startsWith('http') ? 20000 : 5000);
   });
+  if ('IntersectionObserver' in window) {
+    // The section crossing the middle of the screen is the active one.
+    const activeSection = new IntersectionObserver(entries => entries.forEach(entry => {
+      const link = quickLinks.find(item => item.getAttribute('href') === '#' + entry.target.id);
+      if (entry.isIntersecting) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }), {rootMargin: '-45% 0px -55% 0px'});
+    quickLinks.forEach(link => activeSection.observe($(link.getAttribute('href'))));
+  }
+  quickNav.hidden = false;
 })();

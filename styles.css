@@ -1115,12 +1115,61 @@ h2 em, .story-words h3 em { font-weight: 500; }
   .directions-label .directions-arrow { width: 10px; height: 10px; stroke-width: 2.4; }
 }
 
-/* Countdown: one slim row with thin champagne-gold separators and the date underneath */
-.arrival-countdown { gap: 0; padding: clamp(7px, .9vw, 12px) 14px clamp(7px, .8vw, 10px); }
-.countdown-intro .eyebrow { font-size: clamp(1.25rem, 2vw, 1.625rem); line-height: 1.1; }
-.arrival-countdown .countdown { gap: 0; width: min(100%, 400px); max-width: none; margin-top: clamp(6px, .7vw, 9px); }
-.arrival-countdown .countdown > div { position: relative; padding: 0; border: 0; border-radius: 0; background: none; }
-.arrival-countdown .countdown > div + div::before { content: ''; position: absolute; top: 3px; bottom: 2px; left: 0; width: 1px; background: #d9bd8480; }
-.arrival-countdown .countdown > div > span { font-size: clamp(1.625rem, 2.7vw, 2.25rem); line-height: .95; letter-spacing: 0; }
-.arrival-countdown .countdown small { margin-top: 2px; font-size: .625rem; line-height: 1.3; letter-spacing: .12em; text-indent: .12em; }
-.countdown-date { margin-top: clamp(5px, .6vw, 8px); color: #ead5ad; font: 500 clamp(.9375rem, 1.2vw, 1.0625rem)/1.15 var(--serif); font-variant-numeric: lining-nums; letter-spacing: .05em; }
+/* Countdown: ivory like the introduction below it, so the two read as one */
+.arrival-countdown { gap: 0; padding: 20px 14px 16px; border: 0; background: var(--paper); }
+.countdown-intro .eyebrow { color: var(--wine); font-size: clamp(1.5rem, 2.2vw, 1.875rem); line-height: 1.15; }
+.arrival-countdown .countdown { gap: 0; width: min(100%, 400px); max-width: none; margin-top: 12px; }
+.arrival-countdown .countdown > div { padding: 0; border: 0; border-radius: 0; background: none; }
+.arrival-countdown .countdown > div > span { color: #6b3546; font-size: clamp(2.125rem, 3vw, 2.625rem); line-height: 1; letter-spacing: 0; }
+.arrival-countdown .countdown small { margin-top: 4px; color: #8a6732; font-size: .6875rem; line-height: 1.3; letter-spacing: .1em; text-indent: .1em; }
+.ornament { width: 180px; height: auto; }
+.arrival-countdown .ornament { margin-top: 14px; }
+
+/* Blessing above the families, fading in once the doors have opened */
+.sunset-hero .family-welcome { padding-top: clamp(10px, 1.6vw, 24px); }
+.blessing { display: flex; flex-direction: column; align-items: center; margin-bottom: clamp(20px, 2.2vw, 30px); color: #8a6732; animation: blessing-arrival 1.8s .2s ease-out both; }
+.entrance-pending .blessing { opacity: 0; animation: none; }
+@keyframes blessing-arrival { from { opacity: 0; } }
+.blessing-ganesha { width: 74px; height: auto; }
+.blessing-mantra { margin-top: 8px; font-size: 1.1875rem; line-height: 1.5; }
+.blessing-welcome { margin-top: 2px; font-size: .9375rem; line-height: 1.6; text-wrap: balance; }
+.blessing .ornament { width: 150px; margin-top: 10px; }
+
+/* Keep content clear of the notch when a phone is held sideways */
+body, .lightbox { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
+
+/* Phones: floating navigation, shown once the doors have opened */
+.quick-nav { display: none; }
+@media (max-width: 760px) {
+  html { --nav-bottom: max(12px, env(safe-area-inset-bottom)); scroll-padding-bottom: calc(var(--nav-bottom) + 72px); }
+  .quick-nav {
+    position: fixed; z-index: 20; right: 0; bottom: var(--nav-bottom); left: 0;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px;
+    width: min(100% - 24px, 372px); height: 60px; margin-inline: auto; padding: 4px 6px;
+    border: 1px solid #b9935a80; border-radius: 30px;
+    background: #fffdf8eb; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    box-shadow: 0 6px 22px #532e3a1f;
+    transition: opacity .45s var(--ease), transform .45s var(--ease), visibility .45s;
+  }
+  .entrance-pending .quick-nav, .modal-open .quick-nav { visibility: hidden; opacity: 0; transform: translateY(14px); }
+  .modal-open .quick-nav { transition: none; }
+  .quick-nav a, .quick-nav button {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    min-width: 0; padding: 0; border: 0; border-radius: 25px; background: none; color: var(--muted);
+    font: 600 .6875rem/1.2 var(--sans); letter-spacing: .01em; white-space: nowrap;
+    transition: background .3s, color .3s;
+  }
+  .quick-nav svg { width: 21px; height: 21px; fill: none; stroke: #a67d42; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .quick-nav [aria-current] { background: #b9935a24; color: var(--wine); }
+  .quick-nav [aria-current] svg { stroke: #8f6530; }
+  .quick-nav :is(a, button):focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+  .quick-status {
+    position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%);
+    width: max-content; max-width: 100%; padding: 8px 16px; border: 1px solid #b9935a80; border-radius: 20px;
+    background: #fffdf8; color: var(--wine); font-size: .875rem; line-height: 1.4; text-align: center; overflow-wrap: anywhere;
+  }
+  .quick-status:empty { display: none; }
+  #our-story, #celebrations, #venue { scroll-margin-top: -16px; outline: none; }
+  /* The last lines of the page always clear the bar */
+  .closing { padding-bottom: calc(var(--nav-bottom) + 96px); }
+}
