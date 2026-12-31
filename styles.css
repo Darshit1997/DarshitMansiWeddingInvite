@@ -1104,9 +1104,9 @@ h2 em, .story-words h3 em { font-weight: 500; }
 
 /* Function card illustrations, drawn to match the D & M logo.
    The earlier painted scenes are kept in assets/celebrations. */
-.function-muhurat .function-art::before { background: url('assets/functions/mandap-muhurat.svg') center / cover no-repeat; }
-.function-haldi .function-art::before { background: url('assets/functions/haldi.svg') center / cover no-repeat; }
-.function-dinner .function-art::before { background: url('assets/functions/dinner.svg') center / cover no-repeat; }
-.function-sangeet .function-art::before { background: url('assets/functions/sangeet-sandhya.svg') center / cover no-repeat; }
-.function-jaan .function-art::before { background: url('assets/functions/jaan-prasthan.svg') center / cover no-repeat; }
-.function-wedding .function-art::before { background: url('assets/functions/hast-melap.svg') center / cover no-repeat; }
+.function-muhurat .function-art::before { background: url('assets/functions/mandap-muhurat.svg?v=2') center / cover no-repeat; }
+.function-haldi .function-art::before { background: url('assets/functions/haldi.svg?v=2') center / cover no-repeat; }
+.function-dinner .function-art::before { background: url('assets/functions/dinner.svg?v=2') center / cover no-repeat; }
+.function-sangeet .function-art::before { background: url('assets/functions/sangeet-sandhya.svg?v=2') center / cover no-repeat; }
+.function-jaan .function-art::before { background: url('assets/functions/jaan-prasthan.svg?v=2') center / cover no-repeat; }
+.function-wedding .function-art::before { background: url('assets/functions/hast-melap.svg?v=2') center / cover no-repeat; }
