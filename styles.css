@@ -1083,16 +1083,20 @@ h2 em, .story-words h3 em { font-weight: 500; }
 .function-place svg { width: 20px; height: 20px; margin-top: 1px; stroke-width: 1.4; }
 .function-place small { font-size: .85rem; }
 
-/* Meet us here: date, functions, place, then a quiet map button; the rows line up across the three places */
+/* Meet us here: date, functions, place, then a quiet directions link; the rows line up across the three places */
 .venue-list { grid-template-rows: repeat(4, auto); }
 .venue-list li { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; justify-items: center; align-items: start; }
 .venue-list .venue-what { align-self: center; margin-top: 8px; color: #ddd0c9; font: italic 500 1.125rem/1.35 var(--serif); text-wrap: balance; }
 .venue-list h3 { margin-top: 12px; }
 .venue-list h3 small { display: block; margin-top: 6px; color: #ddd0c9; font: 400 .9375rem/1.4 var(--sans); letter-spacing: 0; }
-.venue-map-link { position: relative; display: inline-block; margin-top: 16px; padding: 6px 15px; border: 1px solid #a08d86; border-radius: 999px; color: #f0e4da; font-size: .8125rem; line-height: 1.5; white-space: nowrap; transition: border-color .3s, color .3s; }
-/* A larger tap area than the button looks */
-.venue-map-link::after { content: ''; position: absolute; inset: -8px -10px; }
-.venue-map-link:hover { border-color: #f0d9a8; color: #f0d9a8; }
+.venue-map-link { position: relative; display: inline-flex; align-items: center; gap: 9px; margin-top: 16px; color: #ecd0a0; font-size: 1rem; line-height: 1.5; white-space: nowrap; transition: color .3s; }
+.venue-map-link span { border-bottom: 1px solid currentColor; line-height: 1.35; }
+.venue-map-link svg { flex: none; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.venue-map-link .venue-arrow { width: 13px; height: 13px; stroke-width: 2; transition: transform .3s; }
+/* A larger tap area than the link looks */
+.venue-map-link::after { content: ''; position: absolute; inset: -11px -10px; }
+.venue-map-link:hover { color: #fff1d3; }
+.venue-map-link:hover .venue-arrow { transform: translate(2px, -2px); }
 @media (max-width: 760px) {
   .venue-list { grid-template-rows: none; }
   .venue-list li { grid-row: auto; grid-template-rows: none; }
