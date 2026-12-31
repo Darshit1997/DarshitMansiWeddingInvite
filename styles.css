@@ -1078,3 +1078,7 @@ h2 em, .story-words h3 em { font-weight: 500; }
 
 /* The last two story photos are as tall as the first two */
 .story-photographs img { aspect-ratio: 390 / 611; object-fit: cover; }
+
+/* Less empty space between the story and the celebrations */
+#our-story { padding-bottom: clamp(38px, 4.5vw, 64px); }
+#celebrations { padding-top: clamp(38px, 4.5vw, 64px); }
