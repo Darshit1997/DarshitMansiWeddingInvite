@@ -477,19 +477,6 @@ main:focus{outline:none}
     max-width: 620px;
   }
 
-  .function-cards {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: min(82%, 340px);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity;
-    padding-bottom: 10px;
-  }
-
-  .function-card {
-    scroll-snap-align: start;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -922,7 +909,6 @@ main:focus{outline:none}
 .function-place small { display: block; color: var(--muted); font-size: 13px; font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
 .function-place:hover small { color: var(--wine); }
 .duo-photo-frame .photo-link { background: #fffaf3; }
-@media (max-width: 760px) { .function-cards { grid-template-columns: none; } }
 
 /*
   Type and spacing. One scale for the whole page, kept last so it wins over the older rules above.
@@ -1055,19 +1041,10 @@ h2 em, .story-words h3 em { font-weight: 500; }
 /* Main photo: the couple in the middle, with breathing room above their heads */
 .sunset-hero .hero-media img { object-position: center 43%; }
 
-/* Phones: a smaller, framed main photo with space on every side */
+/* Phones: the main photo at its full size, with a gold and white border on all four sides */
 @media (max-width: 760px) {
-  .sunset-hero .hero-media {
-    box-sizing: border-box;
-    width: min(76vw, 300px, 40svh);
-    max-height: none;
-    margin: 0 auto 44px;
-    padding: 7px;
-    border: 1px solid #b9935a;
-    background: #fffdf8;
-    box-shadow: 0 10px 26px #532e3a1f;
-  }
-  .sunset-hero .hero-media .photo-link { display: block; height: 100%; overflow: hidden; }
+  .sunset-hero .hero-media { box-sizing: border-box; padding: 10px; background: none; }
+  .sunset-hero .hero-media .photo-link { display: block; box-sizing: border-box; height: 100%; padding: 6px; border: 1px solid #b9935a; background: #fffdf8; }
   .sunset-hero .hero-media img { width: 100%; height: 100%; object-fit: cover; }
 }
 
@@ -1100,4 +1077,33 @@ h2 em, .story-words h3 em { font-weight: 500; }
 @media (max-width: 760px) {
   .venue-list { grid-template-rows: none; }
   .venue-list li { grid-row: auto; grid-template-rows: none; }
+}
+
+/* Gate: the same floral D & M logo as the closing section */
+.pink-haveli .door-monogram { --logo-width: 19cqw; top: 42.6%; border-color: #b98d4e; background: #fdf8ee; box-shadow: 0 3px 9px #68433166, inset 0 0 0 2px #fdf8ee; }
+.stationery-cover .cover-monogram { width: calc(var(--logo-width) * 1.13); filter: none; }
+
+/* Phones: one event per row, artwork on the left and details on the right */
+@media (max-width: 760px) {
+  .function-cards { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .function-card { display: grid; grid-template-columns: 34% minmax(0, 1fr); }
+  .function-art { aspect-ratio: auto; min-height: 100%; border-radius: 2px 0 0 2px; }
+  /* Whole artwork height, centred on the subject of each picture */
+  .function-art::before { background-size: auto 300%; background-position: var(--function-art-focus, 50%) var(--function-art-position); }
+  .function-haldi .function-art::before { background-size: auto 450%; background-position: 5% 57%; }
+  .function-sangeet { --function-art-focus: 34%; }
+  .function-jaan { --function-art-focus: 40%; }
+  .function-dinner .function-art::before { background-position: center; }
+  .function-copy { padding: 15px 14px 14px 16px; }
+  /* The date heading above already gives the day */
+  .function-copy .eyebrow { display: none; }
+  .function-copy time > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .function-copy h4 { margin-top: 0; font-size: clamp(1.375rem, 6.4vw, 1.75rem); }
+  .function-gujarati { margin: 3px 0 11px; font-size: 1rem; }
+  .function-copy time { position: relative; display: block; margin-top: 0; padding-top: 10px; }
+  .function-copy time strong { display: block; font-size: 1.0625rem; text-align: left; }
+  .function-copy time small { position: static; display: block; }
+  .function-place { gap: 6px; min-height: 44px; margin-top: 8px; font-size: .875rem; line-height: 1.4; }
+  .function-place svg { width: 17px; height: 17px; margin-left: -2px; }
+  .function-place small { font-size: .8125rem; }
 }
