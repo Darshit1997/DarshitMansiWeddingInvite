@@ -1001,9 +1001,6 @@ h2 em, .story-words h3 em { font-weight: 500; }
 .venue-list h3 { margin-top: 6px; font-size: clamp(1.625rem, 2.5vw, 2.125rem); line-height: 1.15; }
 .venue-list p { color: #ddd0c9; font-size: 1rem; line-height: 1.5; }
 .venue-list .venue-when { color: #f0d9a8; font-weight: 600; }
-.venue-list .venue-what { margin: 12px 0 4px; color: var(--paper); text-wrap: balance; }
-.venue-list .button { margin-top: auto; padding-inline: 18px; font-size: 1rem; }
-.venue-list p:last-of-type { margin-bottom: 22px; }
 
 /* Closing */
 .closing-signature { margin-top: 26px; font-size: 1.75rem; }
@@ -1028,10 +1025,8 @@ h2 em, .story-words h3 em { font-weight: 500; }
 }
 .family-welcome .invitation-copy { font-size: var(--text); max-width: 44ch; text-wrap: pretty; }
 .family-intro { text-wrap: balance; }
-.venue-list .button { white-space: nowrap; }
 @media (min-width: 761px) and (max-width: 1000px) {
   .venue-list li { padding-inline: 12px; }
-  .venue-list .button { padding-inline: 12px; font-size: .9375rem; }
 }
 .hero-side-note { white-space: nowrap; }
 .hero-copy.family-welcome .invitation-copy { margin-top: 0; }
@@ -1087,3 +1082,18 @@ h2 em, .story-words h3 em { font-weight: 500; }
 .function-place { gap: 8px; font-size: .9rem; font-weight: 400; line-height: 1.5; color: var(--muted); }
 .function-place svg { width: 20px; height: 20px; margin-top: 1px; stroke-width: 1.4; }
 .function-place small { font-size: .85rem; }
+
+/* Meet us here: date, functions, place, then a quiet map button; the rows line up across the three places */
+.venue-list { grid-template-rows: repeat(4, auto); }
+.venue-list li { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; justify-items: center; align-items: start; }
+.venue-list .venue-what { align-self: center; margin-top: 8px; color: #ddd0c9; font: italic 500 1.125rem/1.35 var(--serif); text-wrap: balance; }
+.venue-list h3 { margin-top: 12px; }
+.venue-list h3 small { display: block; margin-top: 6px; color: #ddd0c9; font: 400 .9375rem/1.4 var(--sans); letter-spacing: 0; }
+.venue-map-link { position: relative; display: inline-block; margin-top: 16px; padding: 6px 15px; border: 1px solid #a08d86; border-radius: 999px; color: #f0e4da; font-size: .8125rem; line-height: 1.5; white-space: nowrap; transition: border-color .3s, color .3s; }
+/* A larger tap area than the button looks */
+.venue-map-link::after { content: ''; position: absolute; inset: -8px -10px; }
+.venue-map-link:hover { border-color: #f0d9a8; color: #f0d9a8; }
+@media (max-width: 760px) {
+  .venue-list { grid-template-rows: none; }
+  .venue-list li { grid-row: auto; grid-template-rows: none; }
+}
