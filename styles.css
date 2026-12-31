@@ -1082,3 +1082,8 @@ h2 em, .story-words h3 em { font-weight: 500; }
 /* Less empty space between the story and the celebrations */
 #our-story { padding-bottom: clamp(38px, 4.5vw, 64px); }
 #celebrations { padding-top: clamp(38px, 4.5vw, 64px); }
+
+/* Lighter, smaller location names in the function cards */
+.function-place { gap: 8px; font-size: .9rem; font-weight: 400; line-height: 1.5; color: var(--muted); }
+.function-place svg { width: 20px; height: 20px; margin-top: 1px; stroke-width: 1.4; }
+.function-place small { font-size: .85rem; }
