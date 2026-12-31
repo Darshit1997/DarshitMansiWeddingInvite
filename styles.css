@@ -1101,12 +1101,3 @@ h2 em, .story-words h3 em { font-weight: 500; }
   .venue-list { grid-template-rows: none; }
   .venue-list li { grid-row: auto; grid-template-rows: none; }
 }
-
-/* Function card pictures: softened copies of the painted scenes in assets/celebrations.
-   Drawn alternatives are kept in assets/functions/drawings and assets/functions/simple. */
-.function-muhurat .function-art::before { background: url('assets/functions/soft/mandap-muhurat.webp') center / cover no-repeat; }
-.function-haldi .function-art::before { background: url('assets/functions/soft/haldi.webp') center / cover no-repeat; }
-.function-dinner .function-art::before { background: url('assets/functions/soft/dinner.webp') center / cover no-repeat; }
-.function-sangeet .function-art::before { background: url('assets/functions/soft/sangeet-sandhya.webp') center / cover no-repeat; }
-.function-jaan .function-art::before { background: url('assets/functions/soft/jaan-prasthan.webp') center / cover no-repeat; }
-.function-wedding .function-art::before { background: url('assets/functions/soft/hast-melap.webp') center / cover no-repeat; }
