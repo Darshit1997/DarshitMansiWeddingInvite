@@ -1059,3 +1059,22 @@ h2 em, .story-words h3 em { font-weight: 500; }
 .sunset-hero .hero-media figcaption { z-index: 1; }
 /* Main photo: the couple in the middle, with breathing room above their heads */
 .sunset-hero .hero-media img { object-position: center 43%; }
+
+/* Phones: a smaller, framed main photo with space on every side */
+@media (max-width: 760px) {
+  .sunset-hero .hero-media {
+    box-sizing: border-box;
+    width: min(76vw, 300px, 40svh);
+    max-height: none;
+    margin: 0 auto 44px;
+    padding: 7px;
+    border: 1px solid #b9935a;
+    background: #fffdf8;
+    box-shadow: 0 10px 26px #532e3a1f;
+  }
+  .sunset-hero .hero-media .photo-link { display: block; height: 100%; overflow: hidden; }
+  .sunset-hero .hero-media img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+/* The last two story photos are as tall as the first two */
+.story-photographs img { aspect-ratio: 390 / 611; object-fit: cover; }
